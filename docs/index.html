@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaptionVerity — caption-vs-script checker</title>
+<meta name="description" content="CaptionVerity checks SRT/WebVTT captions against your approved script: critical numbers, names and negations must be 100% right.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2.4rem; margin-bottom: 0.25rem; }
+  .tagline { font-size: 1.15rem; opacity: 0.85; margin-top: 0; }
+  pre { background: #0d1117; color: #e6edf3; padding: 1rem 1.25rem; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+  .mismatch { color: #ff7b72; }
+  .verified { color: #7ee787; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #8884; padding: 0.45rem 0.7rem; text-align: left; }
+  img { max-width: 100%; height: auto; }
+  footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CaptionVerity</h1>
+  <p class="tagline">Caption-vs-script checker: critical numbers, names and
+  negations must be 100% right.</p>
+
+  <p>Auto-captions mangle proper nouns first, then numbers, dates and prices —
+  and a misheard digit still reads as a fluent sentence, so nothing catches it.
+  CaptionVerity compares your SRT/WebVTT captions against your approved script and
+  gives critical tokens a separate must-be-100% verdict, on top of word error
+  rate and reading-speed profile checks.</p>
+
+  <img src="demo.svg" alt="CaptionVerity demo output showing NUMBER MISMATCH and NEGATION MISMATCH errors">
+
+  <h2>Try it</h2>
+  <pre>git clone https://github.com/mishraak247/caption-verity.git
+cd caption-verity
+node bin/caption-verity.js examples/script.txt examples/captions.srt --glossary examples/names.txt</pre>
+
+  <h2>Sample report (real output from the example above)</h2>
+  <pre>CaptionVerity — caption-vs-script check
+<span class="mismatch">CRITICAL MISMATCH ✗ — critical or profile errors found</span>
+Word error rate (WER): 11.8% (1 substitutions, 1 deletions, 0 insertions / 17 script words)
+Profile: vertical · Normalization: v1 · Grapheme segmenter: ICU 78.3, Unicode 17.0
+Critical errors (must be zero):
+<span class="mismatch">  NUMBER MISMATCH ✗ cue 1 @ 00:00:00.000: script "$1,200", caption "$12,00"
+  NEGATION MISMATCH ✗ cue 2 @ 00:00:02.600: script "not", caption "(missing)"</span>
+Profile issues: none</pre>
+  <p>11.8% WER looks tolerable — yet the price is unreadable and a “not”
+  vanished, flipping the meaning. The passing example prints
+  <span class="verified">CAPTION VERIFIED ✓</span> and exits 0, so it works as a CI gate.</p>
+
+  <h2>What it checks</h2>
+  <ul>
+    <li><strong>Critical tokens:</strong> numbers/money/dates (malformed grouping
+      like <code>$12,00</code> is critical; provably equal formats like
+      <code>1200</code> vs <code>1,200</code> are notes), proper nouns from
+      capitalisation plus a glossary, and negations in English, Hindi and
+      Marathi — dropped or inserted.</li>
+    <li><strong>WER</strong> via Wagner–Fischer word alignment, mapped to cue
+      numbers and timestamps.</li>
+    <li><strong>Reading speed</strong> with grapheme-correct CPS
+      (<code>नमस्ते</code> = 3 graphemes, not 6 code points), line length,
+      duration and overlap checks.</li>
+  </ul>
+
+  <h2>Profiles</h2>
+  <table>
+    <tr><th>Profile</th><th>Max graphemes/line</th><th>Max lines</th><th>Speed</th><th>Duration</th></tr>
+    <tr><td>vertical (9:16)</td><td>25</td><td>3</td><td>20 graphemes/s</td><td>0.83–7 s</td></tr>
+    <tr><td>netflix-en</td><td>42</td><td>2</td><td>20 graphemes/s</td><td>0.83–7 s</td></tr>
+    <tr><td>bbc</td><td>37</td><td>2</td><td>180 wpm</td><td>0.83–7 s</td></tr>
+  </table>
+
+  <h2>Honest limits</h2>
+  <p>CaptionVerity cannot hear audio — your script is ground truth. It rewrites
+  nothing; you approve every fix. Zero dependencies, no upload, no network,
+  Node ≥ 18, MIT licensed.</p>
+
+  <footer>Source, docs and issues:
+  <a href="https://github.com/mishraak247/caption-verity">github.com/mishraak247/caption-verity</a></footer>
+</main>
+</body>
+</html>

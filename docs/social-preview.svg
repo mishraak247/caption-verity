@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="CaptionVerity — caption-vs-script checker">
+<title>CaptionVerity — caption-vs-script checker</title>
+<rect width="1280" height="640" fill="#0d1117"/>
+<rect x="0" y="0" width="1280" height="10" fill="#0f766e"/>
+<text x="80" y="170" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="96" font-weight="700">CaptionVerity</text>
+<text x="84" y="240" fill="#7ee787" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="40">caption-vs-script checker</text>
+<text x="84" y="320" fill="#c9d1d9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34">Critical numbers, names and negations</text>
+<text x="84" y="368" fill="#c9d1d9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34">must be 100% right.</text>
+<rect x="80" y="430" width="1120" height="120" rx="12" fill="#161b22"/>
+<text x="112" y="482" fill="#ff7b72" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="30">NUMBER MISMATCH ✗ cue 1: script "$1,200", caption "$12,00"</text>
+<text x="112" y="528" fill="#8b949e" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="26">SRT + WebVTT · WER · grapheme CPS · EN/HI/MR · zero dependencies</text>
+</svg>

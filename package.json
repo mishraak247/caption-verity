@@ -1,0 +1,43 @@
+{
+    "bin": {
+        "caption-verity": "bin/caption-verity.js"
+    },
+    "description": "CaptionVerity \u2014 caption-vs-script checker: critical numbers, names and negations must be 100% right",
+    "engines": {
+        "node": ">=18"
+    },
+    "exports": {
+        ".": "./src/index.js"
+    },
+    "files": [
+        "bin",
+        "src",
+        "examples",
+        "README.md",
+        "LICENSE"
+    ],
+    "keywords": [
+        "captions",
+        "subtitles",
+        "srt",
+        "webvtt",
+        "wer",
+        "accessibility",
+        "video",
+        "cli",
+        "hindi",
+        "marathi",
+        "devanagari",
+        "qa"
+    ],
+    "license": "MIT",
+    "main": "src/index.js",
+    "name": "caption-verity",
+    "scripts": {
+        "demo": "node bin/caption-verity.js examples/script.txt examples/captions.srt --glossary examples/names.txt; test $? -eq 1",
+        "demo:pass": "node bin/caption-verity.js examples/script.txt examples/captions-pass.srt --glossary examples/names.txt",
+        "test": "node --test"
+    },
+    "type": "module",
+    "version": "0.1.0"
+}
